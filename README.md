@@ -352,4 +352,4 @@ The rankings favour high-grossing events. Findings apply to this sample and cann
 - ![Power BI Desktop](https://img.shields.io/badge/Power_BI_Desktop-F2C811?style=for-the-badge) Interactive reports, filters and page navigation
 - ![Power Query](https://img.shields.io/badge/Power_Query-217346?style=for-the-badge) Data import and transformation
 - ![DAX](https://img.shields.io/badge/DAX-923568?style=for-the-badge) Measures that update with report selections
-Draggable item sidebar-section:chats was dropped over droppable area sidebar-section:chats
+
