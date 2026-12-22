@@ -192,9 +192,7 @@ The results should match the opening table. Power BI uses an embedded snapshot. 
 
 The rankings favour high-grossing events. Findings apply to this sample and cannot establish worldwide market shares. Gross ticket revenue does not account for costs or profit margins. The monthly trend assigns all shows in a report to its start month, even when a run crosses months.
 
-## Credits
 
-**Akshat Chadha** · I developed the business questions and visual direction, worked through the SQL analysis and built parts of the dashboard. I used AI assistance for SQL, DAX, Power BI implementation, visual assets and documentation.
 
 **Data source** · Pollstar 2023 year-end extract.
 
