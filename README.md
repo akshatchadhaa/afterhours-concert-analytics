@@ -103,6 +103,8 @@ Mexico City sold 2.33 times as many tickets as Las Vegas. Las Vegas generated $3
 
 **Key insight** — London led on activity, Mexico City on ticket sales and Las Vegas on gross revenue. A promoter’s shortlist depends on which measure matters for the booking.
 
+![Concert Markets](images/Screenshot_1.png)
+
 <a name="artists-on-tour"></a>
 
 ### 🎤 Artists on tour
@@ -123,6 +125,8 @@ The city breakdown also reveals repeat bookings. Elton John played nine shows in
 
 **Key insight** — Coldplay reached fewer cities and sold more tickets. Comparing tickets per show helps explain how both results can hold at once.
 
+![Artists on Tour](images/Screenshot_2.png)
+
 <a name="venues-and-sell-through"></a>
 
 ### 🏟️ Venues and sell-through
@@ -141,6 +145,8 @@ The **Venues** page lets readers choose an artist and inspect individual booking
 Each report has equal weight. The largest capacity band had the lowest average. Four of its 58 reports recorded less than 80% sell-through. Temporarily excluding those four raised the average to 99.37%.
 
 **Key insight** — A handful of bookings explain much of the difference. Those reports warrant closer inspection before drawing conclusions about large venues.
+
+![Venues and Sell-Through](images/Screenshot_3.png)
 
 <a name="gross-per-ticket-and-sell-through"></a>
 
