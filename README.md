@@ -1,7 +1,7 @@
 
 # 🎟️ AFTERHOURS_ | Concert Analytics
 
-**Akshat Chadha · SQLite · Power BI · DAX**
+**Akshat Chadha** · ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square) ![DAX](https://img.shields.io/badge/DAX-6A5ACD?style=flat-square)
 
 Mexico City sold more than twice as many concert tickets as Las Vegas. So how did Las Vegas finish **$53.44 million ahead** in gross ticket revenue?
 
@@ -11,40 +11,69 @@ That question led me to look beyond city rankings. Using Pollstar’s 2023 year-
 |---:|---:|---:|---:|---:|
 | 271 | 518 | 22,575,093 | $3,329,094,389 | $147.47 |
 
-## 📌 Objectives
+## Contents
 
-- Compare cities by shows hosted, tickets sold and gross ticket revenue.
-- Explore how touring reach translates into ticket sales.
-- Compare venue performance across different show counts and capacity bands.
-- Test how much headline figures change when a single act or unusual report is removed.
+- [What I wanted to find out](#what-i-wanted-to-find-out)
+- [Who this is for](#who-this-is-for)
+- [The data](#the-data)
+- [Tools and skills](#tools-and-skills)
+- [What I found](#what-i-found)
+- [Try the dashboard](#try-the-dashboard)
+- [Run the SQL yourself](#run-the-sql-yourself)
+- [Limitations](#limitations)
+- [Credits](#credits)
+- [Analysis Performed](#analysis-performed)
+- [Key Insights](#key-insights)
+- [Tools Used](#tools-used)
 
-## 💼 Business applications
+## What I wanted to find out
 
-| Decision | What the report helps assess |
+- Which cities led on shows, ticket sales and revenue? Did the same city win every time?
+- Did artists who toured more cities also sell more tickets?
+- Which venues performed well after accounting for capacity and the number of shows?
+- How much did the results change when I took out one act or one unusual report?
+
+## Who this is for
+
+I built this report with concert promoters in mind.
+
+| If you’re deciding | This helps you check |
 |---|---|
-| Shortlisting tour stops | Which cities sold the most tickets, and how much of their gross came from a single act? |
-| Comparing venues | Does a venue still lead on gross per show when we require several performances? |
-| Evaluating pricing | How did sell-through differ among similarly sized shows with different gross revenue per ticket? |
+| **Where to tour** | Which cities sold the most tickets and how much of each city’s gross came from one act |
+| **Which venue to book** | Whether a venue still leads on gross per show when you require several performances |
+| **How to price** | How sell-through varied among shows with similar capacities but different gross revenue per ticket |
 
-## 📂 Dataset and preparation
+## The data
 
-The source is an extract of **Pollstar’s 2023 year-end rankings**. Report dates span 18 November 2022 to 14 November 2023.
+The source is an extract of **Pollstar’s 2023 year-end rankings**. Report dates run from 18 November 2022 to 14 November 2023.
 
-1. **Filtered by event type.** Of 300 reports, 271 covered concerts. I excluded 23 festivals and six other events to keep attendance comparisons consistent.
-2. **Separated reports from shows.** One report can cover an entire run. U2’s 17 performances at Sphere appear in a single row, so I summed `show_count` to count shows.
-3. **Identified distinct markets.** I grouped cities with their state or province and country. Jointly billed acts stayed together.
-4. **Checked sell-through.** Three reports exceeded 100%. I excluded those percentages from sell-through comparisons and retained their ticket and revenue totals.
-5. **Calculated gross per ticket.** I divided total gross in USD by total tickets sold. This measures the average revenue received per ticket across the selected reports. Individual seats can sell at very different prices.
+- **Concerts only.** Of 300 reports, 271 covered concerts. I excluded 23 festivals and six other events to keep attendance comparisons consistent.
+- **One report can cover several shows.** U2’s 17 nights at Sphere appear in a single row, so I summed `show_count` to count performances.
+- **Location matters.** I grouped each city with its state or province and country. I counted acts billed together as one act.
+- **Three reports showed sell-through above 100%.** I excluded those percentages from sell-through comparisons and kept the ticket sales and revenue in the commercial totals.
+- **Gross per ticket equals total gross in USD divided by tickets sold.** This average can differ from the price of any individual seat.
 
-## 🛠️ Skills demonstrated
+## Tools and skills
 
-- **SQLite** — CTEs, conditional aggregation, window functions and ranking
-- **Power BI and DAX** — interactive comparisons, measures, filters and navigation
-- **Analysis** — weighted averages, revenue concentration and sensitivity checks
+| Tool or method | What I used it for |
+|---|---|
+| **SQLite** | CTEs, conditional aggregation, window functions and ranking |
+| **Power BI and DAX** | Measures, filters, page navigation and interactive comparisons |
+| **Analysis** | Weighted averages, revenue concentration and sensitivity checks |
 
-## 📊 Visualisations and interpretation
+## What I found
 
-### 01 · Concert markets | Q1
+| # | Finding | SQL | Dashboard page |
+|---:|---|---|---|
+| 1 | [Three cities, three different winners](#concert-markets) | Q1 | Markets, City Pair |
+| 2 | [More cities didn’t mean more tickets](#artists-on-tour) | Q2–Q4 | Touring |
+| 3 | [Are bigger venues harder to fill?](#venues-and-sell-through) | Q5–Q6 | Venues |
+| 4 | [Did pricier shows sell worse?](#gross-per-ticket-and-sell-through) | Q7 | Pricing |
+| 5 | [U2 accounted for two-thirds of Las Vegas gross](#revenue-concentration) | Q8, Q10 | Gross Mix |
+| 6 | [The top venue depends on where you set the bar](#venue-revenue-per-show) | Q9 | Per Show |
+| 7 | [One report, $3,242.81 a ticket](#outliers-and-sensitivity) | Q11 | Spread |
+
+### Concert markets
 
 The **Markets** page ranks cities separately on three measures. The **City Pair** page shows the same measures side by side.
 
@@ -60,7 +89,7 @@ Mexico City sold 2.33 times as many tickets as Las Vegas. Las Vegas generated $3
 
 **Key insight** — London led on activity, Mexico City on ticket sales and Las Vegas on gross revenue. A promoter’s shortlist depends on which measure matters for the booking.
 
-### 02 · Artists on tour | Q2–Q4
+### Artists on tour
 
 The **Touring** page compares how often artists performed, how many cities they visited and how many tickets they sold.
 
@@ -78,7 +107,7 @@ The city breakdown also reveals repeat bookings. Elton John played nine shows in
 
 **Key insight** — Coldplay reached fewer cities and sold more tickets. Comparing tickets per show helps explain how both results can hold at once.
 
-### 03 · Venues and sell-through | Q5–Q6
+### Venues and sell-through
 
 The **Venues** page lets readers choose an artist and inspect individual bookings. Coldplay’s six São Paulo shows sold 439,651 tickets at 100% reported sell-through.
 
@@ -95,7 +124,7 @@ Each report has equal weight. The largest capacity band had the lowest average. 
 
 **Key insight** — A handful of bookings explain much of the difference. Those reports warrant closer inspection before drawing conclusions about large venues.
 
-### 04 · Gross per ticket and sell-through | Q7
+### Gross per ticket and sell-through
 
 Within each capacity band, I sorted reports by gross per ticket and split them into two groups using `NTILE(2)`. The table compares average reported sell-through.
 
@@ -114,7 +143,7 @@ The higher half averaged slightly higher sell-through across all four bands. How
 
 **Key insight** — These results alone cannot tell a promoter whether raising ticket prices would increase sales. Artist demand, seat mix and location may influence both measures.
 
-### 05 · Revenue concentration | Q8 and Q10
+### Revenue concentration
 
 The **Gross Mix** page shows how much revenue came from the highest-grossing acts across the sample and within each market.
 
@@ -131,7 +160,7 @@ U2’s run at Sphere generated $109.75 million. Remove the leading booking from 
 
 **Key insight** — The Las Vegas average depends heavily on one residency. A promoter considering another act should check comparable bookings before using $300.40 per ticket as a forecast.
 
-### 06 · Venue revenue per show | Q9
+### Venue revenue per show
 
 The **Per Show** page divides total venue gross by total reported shows. Changing the minimum show count changes which venue leads.
 
@@ -143,7 +172,7 @@ The **Per Show** page divides total venue gross by total reported shows. Changin
 
 **Key insight** — AT&T Stadium’s lead rests on a single performance. The minimum-show filter helps readers see how much evidence sits behind each ranking.
 
-### 07 · Outliers and sensitivity | Q11
+### Outliers and sensitivity
 
 The **Spread** page examines Mostro’s Rome report, which implies an unusually high $3,242.81 per ticket. I kept the record in the headline figures and calculated a second scenario without it.
 
@@ -155,7 +184,7 @@ The **Spread** page examines Mostro’s Rome report, which implies an unusually 
 
 **Key insight** — The flagged report shifts the simple average by more than $11. The overall ticket-weighted figure moves by just $0.32 because the report covers a small share of total tickets.
 
-## 🎛️ Explore the dashboard
+## Try the dashboard
 
 The visual design takes inspiration from concert screens and pixel art. The nine pages use a common navigation bar, with an **Explorer** page for inspecting the individual records behind the charts.
 
@@ -164,7 +193,7 @@ The visual design takes inspiration from concert screens and pixel art. The nine
 3. Start on **Markets**, compare Las Vegas and Mexico City in **City Pair**, then open **Gross Mix**. Set the minimum act count to two to exclude cities where the sole reported act automatically accounts for 100% of gross.
 4. Open **Explorer**, select U2 and check the Sphere report behind the Las Vegas result.
 
-## 🗃️ Reproduce the SQL analysis
+## Run the SQL yourself
 
 Open `Afterhours.sqlite` or `pollstar_concerts.sqlite` in DB Browser for SQLite. Load `Afterhours_11_Questions.sql` under **Execute SQL**. Select an entire query, including any opening `WITH` clause, and run it.
 
@@ -188,9 +217,15 @@ The results should match the opening table. Power BI uses an embedded snapshot. 
 
 *Version note — V9 includes a separate quartile comparison on Spread. Its report and bundled SQL label the Rome sensitivity check Q12. The 11-question SQL file and this write-up label it Q11.*
 
-## 🔎 Limitations
+## Limitations
 
 The rankings favour high-grossing events. Findings apply to this sample and cannot establish worldwide market shares. Gross ticket revenue does not account for costs or profit margins. The monthly trend assigns all shows in a report to its start month, even when a run crosses months.
+
+## Credits
+
+**Akshat Chadha** · I developed the business questions and visual direction, worked through the SQL analysis and built parts of the dashboard. I used AI assistance for SQL, DAX, Power BI implementation, visual assets and documentation.
+
+**Data source** · Pollstar 2023 year-end extract.
 
 ## Analysis Performed
 
@@ -216,7 +251,5 @@ The rankings favour high-grossing events. Findings apply to this sample and cann
 - ![Power BI Desktop](https://img.shields.io/badge/Power_BI_Desktop-F2C811?style=for-the-badge) Interactive reports, filters and page navigation
 - ![Power Query](https://img.shields.io/badge/Power_Query-217346?style=for-the-badge) Data import and transformation
 - ![DAX](https://img.shields.io/badge/DAX-923568?style=for-the-badge) Measures that update with report selections
-
-**Data source** · Pollstar 2023 year-end extract.
 
 
