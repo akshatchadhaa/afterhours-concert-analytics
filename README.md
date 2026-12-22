@@ -169,6 +169,63 @@ The higher half averaged slightly higher sell-through across all four bands. How
 
 **Key insight** — These results alone cannot tell a promoter whether raising ticket prices would increase sales. Artist demand, seat mix and location may influence both measures.
 
+![Pricing Analysis](images/Screenshot_4.png)
+
+<a name="concert-explorer"></a>
+
+### 🔎 Concert Explorer
+
+The **Explorer** page allows users to investigate individual
+concert reports through interactive filters.
+
+Users can filter by:
+
+- Artist
+- City
+- Venue
+
+Each record displays the number of shows, tickets sold,
+gross revenue, revenue per ticket and reported sell-through.
+
+**Business application**
+
+A concert promoter can investigate historical bookings,
+compare artist performance across venues and identify
+individual reports behind aggregated market figures.
+
+**Key insight** — Aggregate figures can conceal considerable
+differences between individual bookings. The Explorer allows
+users to investigate these differences directly.
+
+![Concert Explorer](images/Screenshot_5.png)
+
+<a name="city-pair"></a>
+
+### 🌐 City Pair — Las Vegas vs Mexico City
+
+Despite selling significantly fewer tickets, Las Vegas
+generated more gross revenue than Mexico City.
+
+| Metric | Las Vegas | Mexico City |
+|---|---:|---:|
+| Total shows | 24 | 21 |
+| Tickets sold | 553,425 | 1,287,039 |
+| Gross revenue | $166.25M | $112.80M |
+| Gross per ticket | $300.40 | $87.65 |
+
+**Interpretation**
+
+Mexico City sold approximately 2.33 times as many tickets.
+However, Las Vegas generated 3.43 times as much revenue
+per ticket, resulting in $53.44 million more gross revenue.
+
+**Key insight** — Ticket volume alone is insufficient to
+evaluate the commercial performance of a concert market.
+Revenue per ticket provides another important dimension
+when comparing markets.
+
+![City Comparison](images/Screenshot_6.png)
+
 <a name="revenue-concentration"></a>
 
 ### 💰 Revenue concentration
@@ -188,6 +245,8 @@ U2’s run at Sphere generated $109.75 million. Remove the leading booking from 
 
 **Key insight** — The Las Vegas average depends heavily on one residency. A promoter considering another act should check comparable bookings before using $300.40 per ticket as a forecast.
 
+![Revenue Concentration](images/Screenshot_7.png)
+
 <a name="venue-revenue-per-show"></a>
 
 ### 📈 Venue revenue per show
@@ -202,6 +261,8 @@ The **Per Show** page divides total venue gross by total reported shows. Changin
 
 **Key insight** — AT&T Stadium’s lead rests on a single performance. The minimum-show filter helps readers see how much evidence sits behind each ranking.
 
+![Revenue Concentration](images/Screenshot_8.png)
+
 <a name="outliers-and-sensitivity"></a>
 
 ### 🔍 Outliers and sensitivity
@@ -215,6 +276,8 @@ The **Spread** page examines Mostro’s Rome report, which implies an unusually 
 | Average giving every ticket equal weight | $147.47 | $147.15 |
 
 **Key insight** — The flagged report shifts the simple average by more than $11. The overall ticket-weighted figure moves by just $0.32 because the report covers a small share of total tickets.
+
+![Sensitivity Analysis](images/Screenshot_9.png)
 
 <a name="try-the-dashboard"></a>
 
