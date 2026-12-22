@@ -192,7 +192,30 @@ The results should match the opening table. Power BI uses an embedded snapshot. 
 
 The rankings favour high-grossing events. Findings apply to this sample and cannot establish worldwide market shares. Gross ticket revenue does not account for costs or profit margins. The monthly trend assigns all shows in a report to its start month, even when a run crosses months.
 
+## Analysis Performed
 
+- Filtered concert reports and checked sell-through percentages for invalid values.
+- Ranked cities and artists by shows, tickets sold and gross revenue.
+- Compared touring reach, repeat bookings and tickets per show.
+- Compared sell-through across venues and capacity bands.
+- Measured how much revenue came from the top ten acts and each city’s leading act.
+- Tested how minimum show counts and an unusually high gross per ticket affected the results.
+
+## Key Insights
+
+- London led with **29 shows**, Mexico City with **1.29 million tickets** and Las Vegas with **$166.25 million in gross revenue**.
+- Coldplay sold **206,116 more tickets** than Beyoncé across three fewer shows.
+- The top ten acts generated **66.83%** of the sample’s gross revenue. In Las Vegas, U2 alone accounted for **66.02%** of city gross.
+- Within each capacity band, the half with higher gross per ticket averaged **0.20 to 1.45 percentage points** higher sell-through. The comparison cannot establish whether changing prices would affect demand.
+- Excluding the flagged Rome report reduced the ticket-weighted average by just **$0.32**, from $147.47 to $147.15.
+
+## Tools Used
+
+- ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) SQL queries, rankings and sensitivity checks
+- ![DB Browser for SQLite](https://img.shields.io/badge/DB_Browser_for_SQLite-60468C?style=for-the-badge) Data inspection and query execution
+- ![Power BI Desktop](https://img.shields.io/badge/Power_BI_Desktop-F2C811?style=for-the-badge) Interactive reports, filters and page navigation
+- ![Power Query](https://img.shields.io/badge/Power_Query-217346?style=for-the-badge) Data import and transformation
+- ![DAX](https://img.shields.io/badge/DAX-923568?style=for-the-badge) Measures that update with report selections
 
 **Data source** · Pollstar 2023 year-end extract.
 
