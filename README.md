@@ -14,7 +14,7 @@ That question led me to look beyond city rankings. Using Pollstar’s 2023 year-
 
 ### 🎬 Dashboard walkthrough
 
-[**▶ Watch the full walkthrough (2:30)**](video/Afterhours.mp4) · [Download MP4 (9 MB)](https://github.com/akshatchadhaa/afterhours-concert-analytics/raw/refs/heads/main/video/Afterhours.mp4)
+[**▶ Watch the full walkthrough (2:30)**](demonstration-workthrough-video/Afterhours.mp4) · [Download MP4 (9 MB)](https://github.com/akshatchadhaa/afterhours-concert-analytics/raw/refs/heads/main/demonstration-workthrough-video/Afterhours.mp4)
 
 For the Las Vegas and Mexico City comparison, start at **2:01**. At **2:04**, Gross Mix shows how much each market relied on its leading act.
 
@@ -130,7 +130,7 @@ Mexico City sold 2.33 times as many tickets as Las Vegas. Las Vegas generated $3
 
 **Key insight** — London led on activity, Mexico City on ticket sales and Las Vegas on gross revenue. A promoter’s shortlist depends on which measure matters for the booking.
 
-![Concert Markets](images/Screenshot_1.png)
+![Concert Markets](screenshots/Screenshot_1.png)
 
 <a name="artists-on-tour"></a>
 
@@ -152,7 +152,7 @@ The city breakdown also reveals repeat bookings. Elton John played nine shows in
 
 **Key insight** — Coldplay reached fewer cities and sold more tickets. Comparing tickets per show helps explain how both results can hold at once.
 
-![Artists on Tour](images/Screenshot_2.png)
+![Artists on Tour](screenshots/Screenshot_2.png)
 
 <a name="venues-and-sell-through"></a>
 
@@ -173,7 +173,7 @@ Each report has equal weight. The largest capacity band had the lowest average. 
 
 **Key insight** — A handful of bookings explain much of the difference. Those reports warrant closer inspection before drawing conclusions about large venues.
 
-![Venues and Sell-Through](images/Screenshot_3.png)
+![Venues and Sell-Through](screenshots/Screenshot_3.png)
 
 <a name="gross-per-ticket-and-sell-through"></a>
 
@@ -196,7 +196,7 @@ The higher half averaged slightly higher sell-through across all four bands. How
 
 **Key insight** — These results alone cannot tell a promoter whether raising ticket prices would increase sales. Artist demand, seat mix and location may influence both measures.
 
-![Pricing Analysis](images/Screenshot_4.png)
+![Pricing Analysis](screenshots/Screenshot_4.png)
 
 <a name="concert-explorer"></a>
 
@@ -206,7 +206,7 @@ Filter by **artist**, **city** or **venue** to trace a headline result back to i
 
 **Try it** — Select U2 and Las Vegas. The Sphere row covers 17 shows and $109.75 million in gross revenue. Counting rows would make that residency look like a single performance.
 
-![Concert Explorer](images/Screenshot_5.png)
+![Concert Explorer](screenshots/Screenshot_5.png)
 
 <a name="city-pair"></a>
 
@@ -233,7 +233,7 @@ evaluate the commercial performance of a concert market.
 Revenue per ticket provides another important dimension
 when comparing markets.
 
-![City Comparison](images/Screenshot_6.png)
+![City Comparison](screenshots/Screenshot_6.png)
 
 <a name="revenue-concentration"></a>
 
@@ -254,7 +254,7 @@ U2’s run at Sphere generated $109.75 million. Remove the leading booking from 
 
 **Key insight** — The Las Vegas average depends heavily on one residency. A promoter considering another act should check comparable bookings before using $300.40 per ticket as a forecast.
 
-![Revenue Concentration](images/Screenshot_7.png)
+![Revenue Concentration](screenshots/Screenshot_7.png)
 
 <a name="venue-revenue-per-show"></a>
 
@@ -270,7 +270,7 @@ The **Per Show** page divides total venue gross by total reported shows. Changin
 
 **Key insight** — AT&T Stadium’s lead rests on a single performance. The minimum-show filter helps readers see how much evidence sits behind each ranking.
 
-![Venue revenue per show](images/Screenshot_8.png)
+![Venue revenue per show](screenshots/Screenshot_8.png)
 
 <a name="outliers-and-sensitivity"></a>
 
@@ -286,7 +286,7 @@ The **Spread** page examines Mostro’s Rome report, which implies an unusually 
 
 **Key insight** — The flagged report shifts the simple average by more than $11. The overall ticket-weighted figure moves by just $0.32 because the report covers a small share of total tickets.
 
-![Sensitivity Analysis](images/Screenshot_9.png)
+![Sensitivity Analysis](screenshots/Screenshot_9.png)
 
 <a name="try-the-dashboard"></a>
 
