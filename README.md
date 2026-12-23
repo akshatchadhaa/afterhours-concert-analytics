@@ -85,6 +85,20 @@ The source is an extract of **Pollstar’s 2023 year-end rankings**. Report date
 - **Location matters.** I grouped each city with its state or province and country. I counted acts billed together as one act.
 - **Three reports showed sell-through above 100%.** I excluded those percentages from sell-through comparisons and kept the ticket sales and revenue in the commercial totals.
 - **Gross per ticket equals total gross in USD divided by tickets sold.** This average can differ from the price of any individual seat.
+- **City definition.** Cities follow the names in the source data. Neighbouring cities, such as Inglewood and Los Angeles, are ranked separately.
+- **Source credit.** Data from Pollstar's 2023 year-end rankings, used here for a personal, non-commercial project.
+
+### Data cleaning workflow
+
+| Step | Reports remaining |
+|---|---:|
+| Original extract | 300 |
+| Exclude 23 festivals | 277 |
+| Exclude six other non-concert events | 271 |
+| Retain all concert reports for revenue and ticket analysis | 271 |
+| Exclude three invalid sell-through percentages for sell-through analysis only | 268 |
+
+The flagged Rome report remains in the main dataset; it is excluded only in the separate sensitivity scenario.
 
 <a name="tools-and-skills"></a>
 
@@ -105,7 +119,7 @@ I developed the questions and visual direction, worked through the SQL analysis 
 | # | Finding | SQL | Dashboard page |
 |---:|---|---|---|
 | 1 | [Three cities, three different winners](#concert-markets) | Q1 | Markets, City Pair |
-| 2 | [More cities didn’t mean more tickets](#artists-on-tour) | Q2–Q4 | Touring |
+| 2 | [More cities usually meant more tickets, but not always](#artists-on-tour) | Q2–Q4 | Touring |
 | 3 | [Are bigger venues harder to fill?](#venues-and-sell-through) | Q5–Q6 | Venues |
 | 4 | [Did pricier shows sell worse?](#gross-per-ticket-and-sell-through) | Q7 | Pricing |
 | 5 | [U2 accounted for two-thirds of Las Vegas gross](#revenue-concentration) | Q8, Q10 | Gross Mix |
@@ -150,7 +164,7 @@ Beyoncé played the most shows and visited the most cities. Coldplay averaged ab
 
 The city breakdown also reveals repeat bookings. Elton John played nine shows in London, while U2 played 17 in Las Vegas.
 
-**Key insight** — Coldplay reached fewer cities and sold more tickets. Comparing tickets per show helps explain how both results can hold at once.
+**Key insight** — Across all 56 acts, those that played more cities generally sold more tickets (correlation 0.91). Coldplay is an exception: it visited 19 fewer cities than Beyoncé but sold more tickets, because it sold more per show.
 
 ![Artists on Tour](screenshots/Screenshot_2.png)
 
@@ -877,6 +891,8 @@ ORDER BY a.capacity_band;
 ## ⚠️ Limitations
 
 The rankings favour high-grossing events. Findings apply to this sample and cannot establish worldwide market shares. Gross ticket revenue does not account for costs or profit margins. The monthly trend assigns all shows in a report to its start month, even when a run crosses months.
+
+Taylor Swift's Eras Tour does not appear in this dataset. Its North American promoter did not officially report box office figures to Pollstar. The smallest report here grossed about $6.1 million, so smaller concerts are not represented.
 
 <a name="analysis-performed"></a>
 
