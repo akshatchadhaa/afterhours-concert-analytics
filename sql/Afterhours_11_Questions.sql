@@ -1,5 +1,5 @@
--- AFTERHOURS_  |  Akshat Chadha  |  Pollstar 2023 year-end sample
--- SQLite  |  11 business questions  |  Concert reports only
+-- AFTERHOURS_ | Akshat Chadha | Pollstar 2023 year-end sample
+-- SQLite | 11 business questions | Concert reports only
 --
 -- Open a database with the concert_reports table in DB Browser for SQLite, then open this file
 -- in Execute SQL. Highlight ONE whole block from WITH or SELECT through the

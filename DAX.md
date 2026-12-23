@@ -1,6 +1,6 @@
 # AFTERHOURS_ | DAX reference
 
-These measures come from the Concerts table in the packaged model. Start with Shows, Tickets, Gross and Per Ticket. Select a measure to view its formula.
+These measures come from the `Concerts` table in the packaged model. Start with Shows, Tickets, Gross and Per Ticket. Select a measure to view its formula.
 
 <details>
 <summary>Shows</summary>

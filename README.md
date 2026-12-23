@@ -10,7 +10,7 @@ That question led me to look beyond city rankings. Using Pollstar’s 2023 year-
 |---:|---:|---:|---:|---:|
 | 271 | 518 | 22,575,093 | $3,329,094,389 | $147.47 |
 
-[SQL queries](sql/Afterhours_11_Questions.sql) · [Power BI project (ZIP)](powerbi/Afterhours_V9.zip) · [119 DAX measures](DAX.md)
+[SQL queries](sql/Afterhours_11_Questions.sql) · [Power BI project (ZIP)](powerbi/Afterhours.zip) · [119 DAX measures](DAX.md)
 
 <a name="contents"></a>
 
@@ -271,7 +271,7 @@ The **Spread** page examines Mostro’s Rome report, which implies an unusually 
 
 The visual design takes inspiration from concert screens and pixel art. The nine pages use a common navigation bar, with an **Explorer** page for inspecting the individual records behind the charts.
 
-1. Download [Afterhours_V9.zip](powerbi/Afterhours_V9.zip) and extract the entire archive. Keep both project folders beside `Afterhours_V9.pbip`.
+1. Download [Afterhours.zip](powerbi/Afterhours.zip) and extract the entire archive. Keep both project folders beside `Afterhours.pbip`.
 2. Open the project in Power BI Desktop and select **Home → Refresh**. Hold **Ctrl** while clicking the footer buttons in Desktop.
 3. Start on **Markets**, compare Las Vegas and Mexico City in **City Pair**, then open **Gross Mix**. Set the minimum act count to two to exclude cities where the sole reported act automatically accounts for 100% of gross.
 4. Open **Explorer**, select U2 and check the Sphere report behind the Las Vegas result.
@@ -284,7 +284,7 @@ The SQL examples use a local SQLite database with a `concert_reports` table. The
 
 The Power BI project includes its own snapshot of the 271 concert reports and opens independently of SQLite. See [DAX.md](DAX.md) for the measures used in the report.
 
-**Version note** — V9 shows quartiles as a separate comparison on Spread. Its Rome sensitivity panel is labelled Q12. The same analysis is Q11 below.
+The Spread page shows quartiles separately. Its Rome sensitivity panel is labelled Q12. The same analysis is Q11 below.
 
 <details>
 <summary><strong>Check the dashboard totals</strong></summary>
