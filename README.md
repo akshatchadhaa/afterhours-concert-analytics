@@ -12,6 +12,29 @@ That question led me to look beyond city rankings. Using Pollstar’s 2023 year-
 
 [SQL queries](sql/Afterhours_11_Questions.sql) · [Power BI project (ZIP)](powerbi/Afterhours.zip) · [119 DAX measures](DAX.md)
 
+### 🎬 Dashboard walkthrough
+
+[**▶ Watch the full walkthrough (2:30)**](video/Afterhours.mp4) · [Download MP4 (9 MB)](https://github.com/akshatchadhaa/afterhours-concert-analytics/raw/refs/heads/main/video/Afterhours.mp4)
+
+For the Las Vegas and Mexico City comparison, start at **2:01**. At **2:04**, Gross Mix shows how much each market relied on its leading act.
+
+<details>
+<summary>All nine pages and timestamps</summary>
+
+| Time | Dashboard page |
+|---|---|
+| 0:00 | Markets |
+| 0:42 | Touring |
+| 1:28 | Venues |
+| 1:44 | Pricing |
+| 1:58 | Explorer |
+| 2:01 | City Pair |
+| 2:04 | Gross Mix |
+| 2:21 | Per Show |
+| 2:25 | Spread |
+
+</details>
+
 <a name="contents"></a>
 
 ## 📑 Contents
