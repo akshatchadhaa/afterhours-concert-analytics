@@ -317,7 +317,7 @@ The visual design takes inspiration from concert screens and pixel art. The nine
 
 ## 💻 Run the SQL yourself
 
-The SQL examples use a local SQLite database with a `concert_reports` table. The standalone database is omitted from this repository. If you have the original extract, open it in DB Browser for SQLite. In **Execute SQL**, open [Afterhours_11_Questions.sql](sql/Afterhours_11_Questions.sql). Select one complete statement from its opening `WITH` or `SELECT` through the semicolon. All 26 statements run independently.
+The SQL examples use a local SQLite database with a `concert_reports` table. The standalone database is omitted from this repository. If you have the original extract, open it in DB Browser for SQLite. In **Execute SQL**, open [Afterhours_11_Questions.sql](sql/Afterhours_11_Questions.sql). Select one complete statement from its opening `WITH` or `SELECT` through the semicolon. All 27 statements run independently.
 
 The Power BI project includes its own snapshot of the 271 concert reports and opens independently of SQLite. See [DAX.md](DAX.md) for the measures used in the report.
 
@@ -436,6 +436,23 @@ stops AS (
 )
 SELECT artist, COUNT(*) AS cities_visited
 FROM stops GROUP BY artist ORDER BY cities_visited DESC, artist LIMIT 6;
+
+-- Page 02 check. Did acts that visited more cities also sell more tickets?
+-- Pearson correlation across all acts: 1 is a perfect match, 0 is no link.
+WITH stops AS (
+    SELECT artist, city, state_or_province, country, SUM(tickets_sold) AS tickets
+    FROM concert_reports WHERE event_type = 'Concert'
+    GROUP BY artist, city, state_or_province, country
+),
+acts AS (
+    SELECT artist, COUNT(*) AS cities, SUM(tickets) AS tickets
+    FROM stops GROUP BY artist
+)
+SELECT COUNT(*) AS acts,
+       ROUND((AVG(1.0*cities*tickets) - AVG(cities)*AVG(tickets))
+             / SQRT((AVG(1.0*cities*cities) - AVG(cities)*AVG(cities))
+                  * (AVG(1.0*tickets*tickets) - AVG(tickets)*AVG(tickets))), 2) AS correlation
+FROM acts;
 ```
 
 </details>
