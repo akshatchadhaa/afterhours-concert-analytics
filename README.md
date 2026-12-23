@@ -1,4 +1,3 @@
-
 # 🎟️ AFTERHOURS_ | Concert Analytics
 
 **Akshat Chadha** · ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square) ![DAX](https://img.shields.io/badge/DAX-6A5ACD?style=flat-square)
@@ -11,6 +10,8 @@ That question led me to look beyond city rankings. Using Pollstar’s 2023 year-
 |---:|---:|---:|---:|---:|
 | 271 | 518 | 22,575,093 | $3,329,094,389 | $147.47 |
 
+[SQL queries](sql/Afterhours_11_Questions.sql) · [Power BI project (ZIP)](powerbi/Afterhours_V9.zip) · [119 DAX measures](DAX.md)
+
 <a name="contents"></a>
 
 ## 📑 Contents
@@ -20,10 +21,11 @@ That question led me to look beyond city rankings. Using Pollstar’s 2023 year-
 - [The data](#the-data)
 - [Tools and skills](#tools-and-skills)
 - [What I found](#what-i-found)
+  - [Concert Explorer](#concert-explorer)
+  - [City Pair](#city-pair)
 - [Try the dashboard](#try-the-dashboard)
 - [Run the SQL yourself](#run-the-sql-yourself)
 - [Limitations](#limitations)
-- [Credits](#credits)
 - [Analysis Performed](#analysis-performed)
 - [Key Insights](#key-insights)
 - [Tools Used](#tools-used)
@@ -64,6 +66,8 @@ The source is an extract of **Pollstar’s 2023 year-end rankings**. Report date
 <a name="tools-and-skills"></a>
 
 ## 🛠️ Tools and skills
+
+I developed the questions and visual direction, worked through the SQL analysis and built parts of the report. I used AI assistance for SQL, DAX, Power BI implementation, visual assets and documentation.
 
 | Tool or method | What I used it for |
 |---|---|
@@ -150,7 +154,7 @@ Each report has equal weight. The largest capacity band had the lowest average. 
 
 <a name="gross-per-ticket-and-sell-through"></a>
 
-### 🎟️ Gross per ticket and sell-through
+### 🎟️ Pricing — Gross per ticket and sell-through
 
 Within each capacity band, I sorted reports by gross per ticket and split them into two groups using `NTILE(2)`. The table compares average reported sell-through.
 
@@ -175,27 +179,9 @@ The higher half averaged slightly higher sell-through across all four bands. How
 
 ### 🔎 Concert Explorer
 
-The **Explorer** page allows users to investigate individual
-concert reports through interactive filters.
+Filter by **artist**, **city** or **venue** to trace a headline result back to its source. Each row shows the booking dates, shows, tickets sold, gross, gross per ticket and reported sell-through.
 
-Users can filter by:
-
-- Artist
-- City
-- Venue
-
-Each record displays the number of shows, tickets sold,
-gross revenue, revenue per ticket and reported sell-through.
-
-**Business application**
-
-A concert promoter can investigate historical bookings,
-compare artist performance across venues and identify
-individual reports behind aggregated market figures.
-
-**Key insight** — Aggregate figures can conceal considerable
-differences between individual bookings. The Explorer allows
-users to investigate these differences directly.
+**Try it** — Select U2 and Las Vegas. The Sphere row covers 17 shows and $109.75 million in gross revenue. Counting rows would make that residency look like a single performance.
 
 ![Concert Explorer](images/Screenshot_5.png)
 
@@ -261,7 +247,7 @@ The **Per Show** page divides total venue gross by total reported shows. Changin
 
 **Key insight** — AT&T Stadium’s lead rests on a single performance. The minimum-show filter helps readers see how much evidence sits behind each ranking.
 
-![Revenue Concentration](images/Screenshot_8.png)
+![Venue revenue per show](images/Screenshot_8.png)
 
 <a name="outliers-and-sensitivity"></a>
 
@@ -285,7 +271,7 @@ The **Spread** page examines Mostro’s Rome report, which implies an unusually 
 
 The visual design takes inspiration from concert screens and pixel art. The nine pages use a common navigation bar, with an **Explorer** page for inspecting the individual records behind the charts.
 
-1. Extract the Power BI project and keep the report and semantic model folders beside `Afterhours_V9.pbip`.
+1. Download [Afterhours_V9.zip](powerbi/Afterhours_V9.zip) and extract the entire archive. Keep both project folders beside `Afterhours_V9.pbip`.
 2. Open the project in Power BI Desktop and select **Home → Refresh**. Hold **Ctrl** while clicking the footer buttons in Desktop.
 3. Start on **Markets**, compare Las Vegas and Mexico City in **City Pair**, then open **Gross Mix**. Set the minimum act count to two to exclude cities where the sole reported act automatically accounts for 100% of gross.
 4. Open **Explorer**, select U2 and check the Sphere report behind the Las Vegas result.
@@ -294,27 +280,574 @@ The visual design takes inspiration from concert screens and pixel art. The nine
 
 ## 💻 Run the SQL yourself
 
-Open `Afterhours.sqlite` or `pollstar_concerts.sqlite` in DB Browser for SQLite. Load `Afterhours_11_Questions.sql` under **Execute SQL**. Select an entire query, including any opening `WITH` clause, and run it.
+The SQL examples use a local SQLite database with a `concert_reports` table. The standalone database is omitted from this repository. If you have the original extract, open it in DB Browser for SQLite. In **Execute SQL**, open [Afterhours_11_Questions.sql](sql/Afterhours_11_Questions.sql). Select one complete statement from its opening `WITH` or `SELECT` through the semicolon. All 26 statements run independently.
+
+The Power BI project includes its own snapshot of the 271 concert reports and opens independently of SQLite. See [DAX.md](DAX.md) for the measures used in the report.
+
+**Version note** — V9 shows quartiles as a separate comparison on Spread. Its Rome sensitivity panel is labelled Q12. The same analysis is Q11 below.
 
 <details>
-<summary>Check the unfiltered dashboard totals in SQLite</summary>
+<summary><strong>Check the dashboard totals</strong></summary>
 
 ```sql
-SELECT
-    COUNT(*) AS reports,
-    SUM(show_count) AS shows,
-    SUM(tickets_sold) AS tickets,
-    SUM(gross_usd) AS gross_usd,
-    ROUND(1.0 * SUM(gross_usd) / NULLIF(SUM(tickets_sold), 0), 2) AS gross_per_ticket
-FROM concert_reports
-WHERE event_type = 'Concert';
+-- AFTERHOURS_  |  Akshat Chadha  |  Pollstar 2023 year-end sample
+-- SQLite  |  11 business questions  |  Concert reports only
+--
+-- Open a database with the concert_reports table in DB Browser for SQLite, then open this file
+-- in Execute SQL. Highlight ONE whole block from WITH or SELECT through the
+-- final semicolon and run the selection. Every block works independently.
+-- The repeated WITH sections define temporary results for that query alone.
+-- No tables or views are created, changed or deleted.
+--
+-- One report may cover several shows. Gross is in USD. Gross per ticket
+-- is revenue divided by tickets sold. It is not a listed ticket price.
+-- The results describe the sample, not the entire concert industry.
+-- Baseline for checking the report with filters cleared.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+)
+SELECT COUNT(*) AS reports, SUM(show_count) AS shows, SUM(tickets_sold) AS tickets,
+       SUM(gross_usd) AS gross_usd, ROUND(1.0*SUM(gross_usd)/SUM(tickets_sold),2) AS usd_per_ticket
+FROM concerts;
 ```
-
-The results should match the opening table. Power BI uses an embedded snapshot. Editing the SQLite file does not update that snapshot.
 
 </details>
 
-*Version note — V9 includes a separate quartile comparison on Spread. Its report and bundled SQL label the Rome sensitivity check Q12. The 11-question SQL file and this write-up label it Q11.*
+<details>
+<summary><strong>Q1 · Which cities led on shows, tickets and gross?</strong></summary>
+
+```sql
+-- 1. Which cities led on shows, tickets and gross revenue?
+-- Rank the three metrics separately. Do not select a single artist for a whole city.
+-- Page 01. RANK preserves ties. The report shows six rows per chart.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+city_totals AS (
+    SELECT city, state_or_province, country, SUM(show_count) AS shows,
+           SUM(tickets_sold) AS tickets, SUM(gross_usd) AS gross,
+           SUM(gross_usd) * 1.0 / NULLIF(SUM(tickets_sold),0) AS usd_per_ticket
+    FROM concerts GROUP BY city, state_or_province, country
+)
+SELECT *, RANK() OVER (ORDER BY shows DESC) AS show_rank,
+       RANK() OVER (ORDER BY tickets DESC) AS ticket_rank,
+       RANK() OVER (ORDER BY gross DESC) AS gross_rank
+FROM city_totals ORDER BY gross_rank, city;
+
+-- Page 06. Each metric uses the same two markets.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+city_totals AS (
+    SELECT city, state_or_province, country, SUM(show_count) AS shows,
+           SUM(tickets_sold) AS tickets, SUM(gross_usd) AS gross,
+           SUM(gross_usd) * 1.0 / NULLIF(SUM(tickets_sold),0) AS usd_per_ticket
+    FROM concerts GROUP BY city, state_or_province, country
+)
+SELECT city, shows, tickets, gross, ROUND(usd_per_ticket,2) AS usd_per_ticket
+FROM city_totals WHERE city IN ('Mexico City','Las Vegas') ORDER BY gross DESC;
+
+-- Page 01 trend. Assign every show in the report to its first month.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+)
+SELECT SUBSTR(start_date,1,7) AS report_month, SUM(show_count) AS shows
+FROM concerts GROUP BY report_month ORDER BY report_month;
+```
+
+</details>
+
+<details>
+<summary><strong>Q2 · Which acts played the most shows and sold the most tickets?</strong></summary>
+
+```sql
+-- 2. Who played the most shows? One row may cover several performances.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+artist_totals AS (
+    SELECT artist, SUM(show_count) AS shows, SUM(tickets_sold) AS tickets,
+           SUM(gross_usd) AS gross, COUNT(*) AS reports
+    FROM concerts GROUP BY artist
+)
+SELECT * FROM artist_totals ORDER BY shows DESC, artist LIMIT 6;
+
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+artist_totals AS (
+    SELECT artist, SUM(show_count) AS shows, SUM(tickets_sold) AS tickets,
+           SUM(gross_usd) AS gross, COUNT(*) AS reports
+    FROM concerts GROUP BY artist
+)
+SELECT * FROM artist_totals ORDER BY tickets DESC, artist LIMIT 6;
+```
+
+</details>
+
+<details>
+<summary><strong>Q3 · Who visited the most distinct cities?</strong></summary>
+
+```sql
+-- 3. Who visited the most distinct cities?
+-- Include province and country so cities with matching names stay separate.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+stops AS (
+    SELECT DISTINCT artist, country, state_or_province, city FROM concerts
+)
+SELECT artist, COUNT(*) AS cities_visited
+FROM stops GROUP BY artist ORDER BY cities_visited DESC, artist LIMIT 6;
+```
+
+</details>
+
+<details>
+<summary><strong>Q4 · Where did artists play most often, and who played in London?</strong></summary>
+
+```sql
+-- 4. Where did each artist play most often? Who played in a selected city?
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+artist_city AS (
+    WITH stops AS (
+        SELECT artist, city, state_or_province, country, SUM(show_count) AS shows,
+               SUM(tickets_sold) AS tickets, COUNT(DISTINCT venue) AS venues
+        FROM concerts GROUP BY artist, city, state_or_province, country
+    )
+    SELECT *, RANK() OVER (PARTITION BY artist ORDER BY shows DESC) AS stop_rank
+    FROM stops
+)
+SELECT * FROM artist_city WHERE stop_rank = 1 ORDER BY shows DESC, tickets DESC;
+
+-- Change London and its country to inspect another market.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+artist_city AS (
+    WITH stops AS (
+        SELECT artist, city, state_or_province, country, SUM(show_count) AS shows,
+               SUM(tickets_sold) AS tickets, COUNT(DISTINCT venue) AS venues
+        FROM concerts GROUP BY artist, city, state_or_province, country
+    )
+    SELECT *, RANK() OVER (PARTITION BY artist ORDER BY shows DESC) AS stop_rank
+    FROM stops
+)
+SELECT * FROM artist_city WHERE city='London' AND country='United Kingdom'
+ORDER BY shows DESC, tickets DESC;
+```
+
+</details>
+
+<details>
+<summary><strong>Q5 · Which venues did each artist play, and how well did they sell?</strong></summary>
+
+```sql
+-- 5. Which venues did each artist play and how well did those shows sell?
+-- Keep commercial totals even when a report's percentage is unusable.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+artist_venue AS (
+    SELECT artist, venue, city, state_or_province, country, SUM(show_count) AS shows,
+           SUM(tickets_sold) AS tickets, SUM(gross_usd) AS gross,
+           AVG(CASE WHEN reported_sell_through_pct BETWEEN 0 AND 100
+                    THEN reported_sell_through_pct END) AS avg_sold_pct
+    FROM concerts GROUP BY artist, venue, city, state_or_province, country
+)
+SELECT * FROM artist_venue ORDER BY artist, tickets DESC;
+
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+artist_venue AS (
+    SELECT artist, venue, city, state_or_province, country, SUM(show_count) AS shows,
+           SUM(tickets_sold) AS tickets, SUM(gross_usd) AS gross,
+           AVG(CASE WHEN reported_sell_through_pct BETWEEN 0 AND 100
+                    THEN reported_sell_through_pct END) AS avg_sold_pct
+    FROM concerts GROUP BY artist, venue, city, state_or_province, country
+)
+SELECT * FROM artist_venue WHERE artist='Coldplay' ORDER BY tickets DESC LIMIT 6;
+```
+
+</details>
+
+<details>
+<summary><strong>Q6 · How did sell-through vary by venue and capacity?</strong></summary>
+
+```sql
+-- 6. How did reported sell-through vary by venue and configured capacity?
+-- 6a. Each valid report has equal weight, regardless of its number of shows.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+valid_sales AS (
+    SELECT * FROM concerts WHERE reported_sell_through_pct BETWEEN 0 AND 100
+)
+SELECT venue, city, state_or_province, country, COUNT(*) AS valid_reports,
+       SUM(show_count) AS valid_shows, ROUND(AVG(reported_sell_through_pct),2) AS avg_sold_pct
+FROM valid_sales GROUP BY venue, city, state_or_province, country
+ORDER BY valid_shows DESC, venue;
+
+-- 6b. At 100% means the source marked the report as 100%.
+WITH concerts AS (
+    SELECT *,
+           1.0 * gross_usd / NULLIF(tickets_sold, 0) AS gross_per_ticket,
+           CASE WHEN reported_capacity >= 60000 THEN '60k+'
+                WHEN reported_capacity >= 40000 THEN '40k–59,999'
+                WHEN reported_capacity >= 20000 THEN '20k–39,999'
+                WHEN reported_capacity > 0 THEN 'Under 20k' END AS capacity_band
+    FROM concert_reports
+    WHERE event_type = 'Concert'
+),
+valid_sales AS (
+    SELECT * FROM concerts WHERE reported_sell_through_pct BETWEEN 0 AND 100
+)
+SELECT capacity_band, COUNT(*) AS valid_reports, SUM(show_count) AS valid_shows,
+       SUM(reported_sell_through_pct=100) AS at_100,
+       ROUND(100.0*SUM(reported_sell_through_pct=100)/COUNT(*),1) AS full_share_pct,
+       ROUND(AVG(reported_sell_through_pct),2) AS avg_sold_pct
+FROM valid_sales WHERE capacity_band IS NOT NULL
+GROUP BY capacity_band ORDER BY MIN(reported_capacity);
+```
+
+</details>
+
+<details>
+<summary><strong>Q7 · How did gross per ticket relate to sell-through?</strong></summary>
+
+```sql
+-- 7. Within similar capacities, did higher gross per ticket coincide with higher sell-through?
+-- NTILE splits sorted reports in half within each band. The lower half gets any extra row.
+WITH concerts AS (
+    SELECT *,
+           1.0 * gross_usd / NULLIF(tickets_sold, 0) AS gross_per_ticket,
+           CASE WHEN reported_capacity >= 60000 THEN '60k+'
+                WHEN reported_capacity >= 40000 THEN '40k–59,999'
+                WHEN reported_capacity >= 20000 THEN '20k–39,999'
+                WHEN reported_capacity > 0 THEN 'Under 20k' END AS capacity_band
+    FROM concert_reports
+    WHERE event_type = 'Concert'
+),
+valid_sales AS (
+    SELECT * FROM concerts WHERE reported_sell_through_pct BETWEEN 0 AND 100
+),
+price_halves AS (
+    SELECT *, NTILE(2) OVER (
+        PARTITION BY capacity_band ORDER BY gross_per_ticket, pollstar_rank
+    ) AS price_half
+    FROM valid_sales WHERE capacity_band IS NOT NULL AND gross_per_ticket IS NOT NULL
+),
+halves AS (
+    SELECT capacity_band, MIN(reported_capacity) AS band_start,
+           COUNT(CASE WHEN price_half=1 THEN 1 END) AS lower_n,
+           COUNT(CASE WHEN price_half=2 THEN 1 END) AS higher_n,
+           MIN(CASE WHEN price_half=1 THEN gross_per_ticket END) AS lower_min,
+           MAX(CASE WHEN price_half=1 THEN gross_per_ticket END) AS lower_max,
+           MIN(CASE WHEN price_half=2 THEN gross_per_ticket END) AS higher_min,
+           MAX(CASE WHEN price_half=2 THEN gross_per_ticket END) AS higher_max,
+           AVG(CASE WHEN price_half=1 THEN reported_sell_through_pct END) AS lower_avg,
+           AVG(CASE WHEN price_half=2 THEN reported_sell_through_pct END) AS higher_avg
+    FROM price_halves GROUP BY capacity_band
+)
+SELECT capacity_band, lower_n, higher_n, ROUND(lower_min,2) AS lower_min_usd,
+       ROUND(lower_max,2) AS lower_max_usd, ROUND(higher_min,2) AS higher_min_usd,
+       ROUND(higher_max,2) AS higher_max_usd, ROUND(lower_avg,2) AS lower_pct,
+       ROUND(higher_avg,2) AS higher_pct, ROUND(higher_avg-lower_avg,2) AS gap_pp
+FROM halves ORDER BY band_start;
+```
+
+</details>
+
+<details>
+<summary><strong>Q8 · What share of gross came from the top ten acts?</strong></summary>
+
+```sql
+-- 8. What percentage of reported gross came from the ten highest-grossing acts?
+-- Keep joint bills together. Alphabetical order breaks ties.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+artist_revenue AS (
+    WITH totals AS (
+        SELECT artist, SUM(show_count) AS shows, SUM(gross_usd) AS gross
+        FROM concerts GROUP BY artist
+    )
+    SELECT ROW_NUMBER() OVER (ORDER BY gross DESC, artist) AS revenue_rank,
+           artist, shows, gross,
+           100.0 * gross / NULLIF(SUM(gross) OVER (), 0) AS share_pct
+    FROM totals
+)
+SELECT revenue_rank, artist, shows, gross, ROUND(share_pct, 2) AS share_pct
+FROM artist_revenue WHERE revenue_rank <= 10 ORDER BY revenue_rank;
+
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+artist_revenue AS (
+    WITH totals AS (
+        SELECT artist, SUM(show_count) AS shows, SUM(gross_usd) AS gross
+        FROM concerts GROUP BY artist
+    )
+    SELECT ROW_NUMBER() OVER (ORDER BY gross DESC, artist) AS revenue_rank,
+           artist, shows, gross,
+           100.0 * gross / NULLIF(SUM(gross) OVER (), 0) AS share_pct
+    FROM totals
+)
+SELECT SUM(gross) AS top_10_gross, ROUND(SUM(share_pct), 2) AS top_10_share_pct
+FROM artist_revenue WHERE revenue_rank <= 10;
+```
+
+</details>
+
+<details>
+<summary><strong>Q9 · Which venues led on gross per show?</strong></summary>
+
+```sql
+-- 9. Which venues earned the most per show? Total gross divided by total shows
+-- accounts for reports with multiple nights. The second ranking tests a three-show cutoff.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+venue_yield AS (
+    SELECT venue, city, state_or_province, country, COUNT(*) AS reports,
+           SUM(show_count) AS shows, SUM(gross_usd) AS gross,
+           1.0 * SUM(gross_usd) / NULLIF(SUM(show_count), 0) AS gross_per_show
+    FROM concerts
+    GROUP BY venue, city, state_or_province, country
+)
+SELECT * FROM venue_yield ORDER BY gross_per_show DESC, venue LIMIT 10;
+
+-- Compare the ranking after requiring at least three shows per venue.
+SELECT venue, city, state_or_province, country, SUM(show_count) AS shows,
+       SUM(gross_usd) AS gross,
+       ROUND(1.0 * SUM(gross_usd) / NULLIF(SUM(show_count), 0), 2) AS gross_per_show
+FROM concert_reports
+WHERE event_type = 'Concert'
+GROUP BY venue, city, state_or_province, country
+HAVING SUM(show_count) >= 3
+ORDER BY gross_per_show DESC, venue
+LIMIT 10;
+
+-- Page 08. Reproduce every minimum-show option, including ties at the top.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+venue_yield AS (
+    SELECT venue, city, state_or_province, country, COUNT(*) AS reports,
+           SUM(show_count) AS shows, SUM(gross_usd) AS gross,
+           1.0 * SUM(gross_usd) / NULLIF(SUM(show_count), 0) AS gross_per_show
+    FROM concerts
+    GROUP BY venue, city, state_or_province, country
+),
+cutoffs(min_shows) AS (VALUES (1),(2),(3),(5),(10)),
+rankings AS (
+    SELECT min_shows, venue, city, shows, gross_per_show,
+           COUNT(*) OVER (PARTITION BY min_shows) AS qualifying_venues,
+           RANK() OVER (PARTITION BY min_shows ORDER BY gross_per_show DESC) AS place
+    FROM cutoffs JOIN venue_yield ON shows >= min_shows
+)
+SELECT * FROM rankings WHERE place=1 ORDER BY min_shows;
+```
+
+</details>
+
+<details>
+<summary><strong>Q10 · How much of each city’s gross came from one act?</strong></summary>
+
+```sql
+-- 10. What share of each city's reported revenue came from its largest act?
+-- A single act in the sample gives 100% by construction. See acts before comparing cities.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+city_dependence AS (
+    WITH bills AS (
+        SELECT country, state_or_province, city, artist, SUM(gross_usd) AS act_gross
+        FROM concerts GROUP BY country, state_or_province, city, artist
+    ), ranked AS (
+        SELECT *, COUNT(*) OVER market AS acts, SUM(act_gross) OVER market AS city_gross,
+               ROW_NUMBER() OVER (market ORDER BY act_gross DESC, artist) AS position
+        FROM bills
+        WINDOW market AS (PARTITION BY country, state_or_province, city)
+    )
+    SELECT city, state_or_province, country, acts, artist AS leading_act, act_gross, city_gross,
+           100.0 * act_gross / NULLIF(city_gross, 0) AS lead_share_pct
+    FROM ranked WHERE position = 1
+)
+SELECT * FROM city_dependence ORDER BY city_gross DESC;
+
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+city_dependence AS (
+    WITH bills AS (
+        SELECT country, state_or_province, city, artist, SUM(gross_usd) AS act_gross
+        FROM concerts GROUP BY country, state_or_province, city, artist
+    ), ranked AS (
+        SELECT *, COUNT(*) OVER market AS acts, SUM(act_gross) OVER market AS city_gross,
+               ROW_NUMBER() OVER (market ORDER BY act_gross DESC, artist) AS position
+        FROM bills
+        WINDOW market AS (PARTITION BY country, state_or_province, city)
+    )
+    SELECT city, state_or_province, country, acts, artist AS leading_act, act_gross, city_gross,
+           100.0 * act_gross / NULLIF(city_gross, 0) AS lead_share_pct
+    FROM ranked WHERE position = 1
+)
+SELECT * FROM city_dependence WHERE acts > 1 ORDER BY lead_share_pct DESC LIMIT 10;
+
+-- Page 07. Set the cutoff to 1, 2, 3 or 5. The artist ranking remains independent.
+WITH concerts AS (
+    SELECT * FROM concert_reports WHERE event_type = 'Concert'
+),
+city_dependence AS (
+    WITH bills AS (
+        SELECT country, state_or_province, city, artist, SUM(gross_usd) AS act_gross
+        FROM concerts GROUP BY country, state_or_province, city, artist
+    ), ranked AS (
+        SELECT *, COUNT(*) OVER market AS acts, SUM(act_gross) OVER market AS city_gross,
+               ROW_NUMBER() OVER (market ORDER BY act_gross DESC, artist) AS position
+        FROM bills
+        WINDOW market AS (PARTITION BY country, state_or_province, city)
+    )
+    SELECT city, state_or_province, country, acts, artist AS leading_act, act_gross, city_gross,
+           100.0 * act_gross / NULLIF(city_gross, 0) AS lead_share_pct
+    FROM ranked WHERE position = 1
+),
+settings(min_acts) AS (VALUES (2))
+SELECT city, country, acts, leading_act, city_gross, ROUND(lead_share_pct,2) AS lead_pct,
+       COUNT(*) OVER () AS cities_included
+FROM city_dependence JOIN settings ON acts>=min_acts ORDER BY city_gross DESC;
+```
+
+</details>
+
+<details>
+<summary><strong>Q11 · How sensitive were the results to unusual reports?</strong></summary>
+
+```sql
+-- 11. How sensitive are the findings to unusual reports?
+-- Compare the full sample with a scenario excluding only the flagged Mostro report in Rome.
+-- The original report stays in the database and the main analysis.
+WITH concerts AS (
+    SELECT *,
+           1.0 * gross_usd / NULLIF(tickets_sold, 0) AS gross_per_ticket,
+           CASE WHEN reported_capacity >= 60000 THEN '60k+'
+                WHEN reported_capacity >= 40000 THEN '40k–59,999'
+                WHEN reported_capacity >= 20000 THEN '20k–39,999'
+                WHEN reported_capacity > 0 THEN 'Under 20k' END AS capacity_band
+    FROM concert_reports
+    WHERE event_type = 'Concert'
+),
+sensitivity AS (
+    WITH scenarios AS (
+        SELECT 'All reports' AS scenario, * FROM concerts
+        UNION ALL
+        SELECT 'Without Rome flag', * FROM concerts
+        WHERE NOT (pollstar_rank = 216 AND artist = 'Mostro' AND city = 'Rome')
+    )
+    SELECT scenario, capacity_band, COUNT(*) AS reports, AVG(gross_per_ticket) AS report_mean,
+           SUM(gross_usd) * 1.0 / NULLIF(SUM(tickets_sold), 0) AS weighted_per_ticket,
+           MAX(gross_per_ticket) AS maximum
+    FROM scenarios GROUP BY scenario, capacity_band
+    UNION ALL
+    SELECT scenario, 'All bands', COUNT(*), AVG(gross_per_ticket),
+           SUM(gross_usd) * 1.0 / NULLIF(SUM(tickets_sold), 0), MAX(gross_per_ticket)
+    FROM scenarios GROUP BY scenario
+)
+SELECT scenario, reports, ROUND(report_mean, 2) AS average_per_report,
+       ROUND(weighted_per_ticket, 2) AS weighted_gross_per_ticket,
+       ROUND(maximum, 2) AS maximum_gross_per_ticket
+FROM sensitivity
+WHERE capacity_band = 'All bands'
+ORDER BY scenario;
+
+-- Compare the full sample with the smallest capacity band.
+WITH concerts AS (
+    SELECT *,
+           1.0 * gross_usd / NULLIF(tickets_sold, 0) AS gross_per_ticket,
+           CASE WHEN reported_capacity >= 60000 THEN '60k+'
+                WHEN reported_capacity >= 40000 THEN '40k–59,999'
+                WHEN reported_capacity >= 20000 THEN '20k–39,999'
+                WHEN reported_capacity > 0 THEN 'Under 20k' END AS capacity_band
+    FROM concert_reports
+    WHERE event_type = 'Concert'
+),
+sensitivity AS (
+    WITH scenarios AS (
+        SELECT 'All reports' AS scenario, * FROM concerts
+        UNION ALL
+        SELECT 'Without Rome flag', * FROM concerts
+        WHERE NOT (pollstar_rank = 216 AND artist = 'Mostro' AND city = 'Rome')
+    )
+    SELECT scenario, capacity_band, COUNT(*) AS reports, AVG(gross_per_ticket) AS report_mean,
+           SUM(gross_usd) * 1.0 / NULLIF(SUM(tickets_sold), 0) AS weighted_per_ticket,
+           MAX(gross_per_ticket) AS maximum
+    FROM scenarios GROUP BY scenario, capacity_band
+    UNION ALL
+    SELECT scenario, 'All bands', COUNT(*), AVG(gross_per_ticket),
+           SUM(gross_usd) * 1.0 / NULLIF(SUM(tickets_sold), 0), MAX(gross_per_ticket)
+    FROM scenarios GROUP BY scenario
+)
+SELECT * FROM sensitivity WHERE capacity_band IN ('All bands','Under 20k')
+ORDER BY capacity_band, scenario;
+
+-- Separate sensitivity check for the 60k+ sell-through finding. 80% is a scenario cutoff.
+WITH concerts AS (
+    SELECT *,
+           1.0 * gross_usd / NULLIF(tickets_sold, 0) AS gross_per_ticket,
+           CASE WHEN reported_capacity >= 60000 THEN '60k+'
+                WHEN reported_capacity >= 40000 THEN '40k–59,999'
+                WHEN reported_capacity >= 20000 THEN '20k–39,999'
+                WHEN reported_capacity > 0 THEN 'Under 20k' END AS capacity_band
+    FROM concert_reports
+    WHERE event_type = 'Concert'
+)
+SELECT COUNT(*) AS valid_reports, ROUND(AVG(reported_sell_through_pct),2) AS baseline_pct,
+       SUM(reported_sell_through_pct < 80) AS low_reports,
+       ROUND(AVG(CASE WHEN reported_sell_through_pct >= 80 THEN reported_sell_through_pct END),2) AS without_low_pct
+FROM concerts
+WHERE capacity_band = '60k+' AND reported_sell_through_pct BETWEEN 0 AND 100;
+
+-- Page 09. Display baseline and sensitivity scenario together, for any band.
+WITH concerts AS (
+    SELECT *,
+           1.0 * gross_usd / NULLIF(tickets_sold, 0) AS gross_per_ticket,
+           CASE WHEN reported_capacity >= 60000 THEN '60k+'
+                WHEN reported_capacity >= 40000 THEN '40k–59,999'
+                WHEN reported_capacity >= 20000 THEN '20k–39,999'
+                WHEN reported_capacity > 0 THEN 'Under 20k' END AS capacity_band
+    FROM concert_reports
+    WHERE event_type = 'Concert'
+),
+sensitivity AS (
+    WITH scenarios AS (
+        SELECT 'All reports' AS scenario, * FROM concerts
+        UNION ALL
+        SELECT 'Without Rome flag', * FROM concerts
+        WHERE NOT (pollstar_rank = 216 AND artist = 'Mostro' AND city = 'Rome')
+    )
+    SELECT scenario, capacity_band, COUNT(*) AS reports, AVG(gross_per_ticket) AS report_mean,
+           SUM(gross_usd) * 1.0 / NULLIF(SUM(tickets_sold), 0) AS weighted_per_ticket,
+           MAX(gross_per_ticket) AS maximum
+    FROM scenarios GROUP BY scenario, capacity_band
+    UNION ALL
+    SELECT scenario, 'All bands', COUNT(*), AVG(gross_per_ticket),
+           SUM(gross_usd) * 1.0 / NULLIF(SUM(tickets_sold), 0), MAX(gross_per_ticket)
+    FROM scenarios GROUP BY scenario
+)
+SELECT a.capacity_band, ROUND(a.report_mean,2) AS report_mean,
+       ROUND(b.report_mean,2) AS mean_excl, ROUND(a.weighted_per_ticket,2) AS per_ticket,
+       ROUND(b.weighted_per_ticket,2) AS ticket_excl,
+       ROUND(a.weighted_per_ticket-b.weighted_per_ticket,2) AS difference_usd
+FROM sensitivity AS a JOIN sensitivity AS b USING (capacity_band)
+WHERE a.scenario='All reports' AND b.scenario='Without Rome flag'
+ORDER BY a.capacity_band;
+```
+
+</details>
 
 <a name="limitations"></a>
 
@@ -352,4 +885,3 @@ The rankings favour high-grossing events. Findings apply to this sample and cann
 - ![Power BI Desktop](https://img.shields.io/badge/Power_BI_Desktop-F2C811?style=for-the-badge) Interactive reports, filters and page navigation
 - ![Power Query](https://img.shields.io/badge/Power_Query-217346?style=for-the-badge) Data import and transformation
 - ![DAX](https://img.shields.io/badge/DAX-923568?style=for-the-badge) Measures that update with report selections
-
