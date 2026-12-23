@@ -93,6 +93,23 @@ stops AS (
 SELECT artist, COUNT(*) AS cities_visited
 FROM stops GROUP BY artist ORDER BY cities_visited DESC, artist LIMIT 6;
 
+-- Page 02 check. Did acts that visited more cities also sell more tickets?
+-- Pearson correlation across all acts: 1 is a perfect match, 0 is no link.
+WITH stops AS (
+    SELECT artist, city, state_or_province, country, SUM(tickets_sold) AS tickets
+    FROM concert_reports WHERE event_type = 'Concert'
+    GROUP BY artist, city, state_or_province, country
+),
+acts AS (
+    SELECT artist, COUNT(*) AS cities, SUM(tickets) AS tickets
+    FROM stops GROUP BY artist
+)
+SELECT COUNT(*) AS acts,
+       ROUND((AVG(1.0*cities*tickets) - AVG(cities)*AVG(tickets))
+             / SQRT((AVG(1.0*cities*cities) - AVG(cities)*AVG(cities))
+                  * (AVG(1.0*tickets*tickets) - AVG(tickets)*AVG(tickets))), 2) AS correlation
+FROM acts;
+
 
 -- ==========================================================================
 -- 4. Where did each artist play most often? Who played in a selected city?
